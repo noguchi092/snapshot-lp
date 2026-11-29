@@ -1,15 +1,10 @@
-# スナップショット営業LPの公開
+# Pro紹介ページの公開
 
-公開対象は `snapshot-lp-site.zip` に入っている静的サイトです。HTML、CSS、JavaScript、画像、紹介PDF、操作画面のサンプル、使用するライブラリとそのライセンスを含みます。
+GitHub Pagesで公開しています。ルートのindex.htmlとlp.cssが現在のページ・配色の編集元です。
+画像・動画・ライブラリ・その他の静的ファイルは既存のsnapshot-lp-site.zipを保持します。
 
-`.github/workflows/pages.yml` がZIPを展開してGitHub Pagesへ公開します。`main` のZIPまたは公開ワークフローを更新すると再公開されます。
+公開ワークフローはZIPを展開した後、ルートのindex.htmlとlp.cssを上書きして公開します。
+HTML・CSSを変更するときはルートのファイルを更新してください。ZIP内だけを変更しても、これら2ファイルには反映されません。
+素材を更新する場合はZIP内の対応ファイルを更新してください。
 
-## 更新方法
-
-1. ZIPを空の作業ディレクトリに展開する。
-2. `index.html`・`lp.css`・`lp.js`・`assets/` を必要に応じて編集する。
-3. ZIP直下が `index.html` になるように、同じ名前でZIPを作り直す。
-4. `snapshot-lp-site.zip` を更新して `main` に保存する。
-5. Actions の `Publish Snapshot LP` が成功したことを確認する。
-
-`.openai/hosting.json` や認証情報は公開パッケージに含めません。有料版の料金・機能は現在プラン案です。
+公開先: https://snapshotlp.daitoku-inc.com/

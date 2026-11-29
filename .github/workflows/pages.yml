@@ -2,7 +2,7 @@ name: Publish Snapshot LP
 on:
   push:
     branches: [main]
-    paths: ['snapshot-lp-site.zip', '.github/workflows/pages.yml']
+    paths: ['snapshot-lp-site.zip', 'index.html', 'lp.css', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,10 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Extract approved site
+      - name: Extract approved site and apply current page sources
         run: |
           mkdir -p _site
           unzip -q snapshot-lp-site.zip -d _site
+          cp index.html lp.css _site/
           test -f _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
